@@ -17,7 +17,12 @@ class DioExplorerApp extends StatelessWidget {
         useMaterial3: true,
         // Menggunakan skema warna pastel modern/aesthetic
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF8B93FF), // Soft Indigo/Pastel Blue
+          seedColor: const Color.fromARGB(
+            255,
+            64,
+            76,
+            248,
+          ), // Soft Indigo/Pastel Blue
           brightness: Brightness.light,
         ),
         appBarTheme: const AppBarTheme(centerTitle: true, elevation: 0),
@@ -100,7 +105,7 @@ class _DioExplorerScreenState extends State<DioExplorerScreen> {
     try {
       final response = await _dio.get(
         '/posts',
-        queryParameters: {'_limit': 10}, // Ambil 10 data saja agar UI rapi
+        queryParameters: {'_limit': 20}, // Ambil 10 data saja agar UI rapi
         cancelToken: _cancelToken,
       );
 
